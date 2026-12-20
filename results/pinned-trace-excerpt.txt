@@ -1,0 +1,2 @@
+VirtualThread[#44,tomcat-handler-4]/runnable@ForkJoinPool-1-worker-1 reason:MONITOR
+    com.lab.vthreads.ScenarioController.s4Sync(ScenarioController.kt:62) <== monitors:1

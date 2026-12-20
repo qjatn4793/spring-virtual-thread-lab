@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "url": "http://127.0.0.1:8080/api/s3/tx-http-fixed",
+    "concurrency": 300,
+    "warmupSec": 5,
+    "durationSec": 15,
+    "actualDurationSec": 15,
+    "drainMsAfterWindow": 510,
+    "drainedButNotCounted": 300,
+    "virtualEnabled": false,
+    "hikariConfig": {
+      "maximumPoolSize": 10,
+      "connectionTimeoutMs": 1000
+    },
+    "startedAtIso": "2026-12-20T12:40:16.317Z",
+    "completedAtIso": "2026-12-20T12:40:36.318Z"
+  },
+  "summary": {
+    "completed": 19596,
+    "success": 19596,
+    "failed": 0,
+    "successRatePct": 100,
+    "startedInWindow": 19896,
+    "startedSuccess": 19896,
+    "startedFailed": 0,
+    "successRatePctStarted": 100,
+    "successThroughputRps": 1326.4,
+    "totalThroughputRps": 1326.4,
+    "windowCompletedThroughputRps": 1306.4,
+    "successLatencyMs": {
+      "avg": 226.01,
+      "min": 150.43,
+      "p50": 193.28,
+      "p95": 293.67,
+      "p99": 300.62,
+      "max": 327.28
+    },
+    "failedLatencyMs": null,
+    "statusCounts": {
+      "200": 19896
+    },
+    "errorKinds": {},
+    "windowCompletedStatusCounts": {
+      "200": 19596
+    }
+  },
+  "server": {
+    "statsBefore": {
+      "poolName": "LabHikariPool",
+      "active": 1,
+      "idle": 9,
+      "total": 10,
+      "pending": 0,
+      "maximumPoolSize": 10,
+      "connectionTimeoutMs": 1000
+    },
+    "statsAfter": {
+      "poolName": "LabHikariPool",
+      "active": 0,
+      "idle": 10,
+      "total": 10,
+      "pending": 0,
+      "maximumPoolSize": 10,
+      "connectionTimeoutMs": 1000
+    },
+    "deltaCounters": {
+      "s1_success": 0,
+      "s2_pool_timeout": 0,
+      "s2_success": 0,
+      "s3_pool_timeout": 0,
+      "s3_success": 0,
+      "s3fixed_success": 20198
+    },
+    "sampleCount": 50,
+    "maxActive": 1,
+    "avgActive": 0.3,
+    "maxPending": 0,
+    "avgPending": 0,
+    "pendingSamples": [
+      {
+        "tMs": 141,
+        "active": 1,
+        "idle": 9,
+        "pending": 0,
+        "total": 10
+      },
+      {
+        "tMs": 1660,
+        "active": 1,
+        "idle": 9,
+        "pending": 0,
+        "total": 10
+      },
+      {
+        "tMs": 3164,
+        "active": 0,
+        "idle": 10,
+        "pending": 0,
+        "total": 10
+      },
+      {
+        "tMs": 4681,
+        "active": 0,
+        "idle": 10,
+        "pending": 0,
+        "total": 10
+      },
+      {
+        "tMs": 6176,
+        "active": 0,
+        "idle": 10,
+        "pending": 0,
+        "total": 10
+      },
+      {
+        "tMs": 7700,
+        "active": 1,
+        "idle": 9,
+        "pending": 0,
+        "total": 10
+      },
+      {
+        "tMs": 9203,
+        "active": 1,
+        "idle": 9,
+        "pending": 0,
+        "total": 10
+      },
+      {
+        "tMs": 10706,
+        "active": 1,
+        "idle": 9,
+        "pending": 0,
+        "total": 10
+      },
+      {
+        "tMs": 12210,
+        "active": 1,
+        "idle": 9,
+        "pending": 0,
+        "total": 10
+      },
+      {
+        "tMs": 13714,
+        "active": 1,
+        "idle": 9,
+        "pending": 0,
+        "total": 10
+      }
+    ]
+  }
+}

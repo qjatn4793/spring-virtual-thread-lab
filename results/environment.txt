@@ -1,0 +1,15 @@
+Date: 2026-12-20 (Asia/Seoul)
+Host: Linux x86_64 container, 4 vCPU (AMD EPYC 9R14), 4 GB RAM
+JDK: Eclipse Temurin 21.0.13.1+2 (OpenJDK 21.0.13.1 LTS, build 21.0.13.1+2-LTS)
+Framework: Spring Boot 3.5.16, Spring Framework 6.2.19, Tomcat 10.1.55 (embedded)
+Language: Kotlin 2.2.21 (JVM target 21)
+DB: H2 2.3.232 in-memory (jdbc:h2:mem:lab)
+Pool: HikariCP 6.3.3, maximum-pool-size=10, minimum-idle=10, connection-timeout=1000ms
+Build: Gradle 8.14.3 (wrapper)
+Server JVM flags: -Xms256m -Xmx512m; platform run: --spring.threads.virtual.enabled=false; virtual run: --spring.threads.virtual.enabled=true
+Tomcat: server.tomcat.threads.max=200 (Spring Boot default; applies to platform threads only)
+Load generator: Node.js v24.11.0, closed-loop HTTP/1.1 keep-alive, concurrency=300
+Load profile: warmup 5s, measurement 15s (S4 synchronized under virtual threads: warmup 8s, measurement 60s, see results.md)
+Latency percentiles: linear interpolation over successful responses completed inside the measurement window
+Throughput: requests started inside the window (including the in-flight tail drained right after it) / window seconds
+Hikari pending: threadsAwaitingConnection sampled from HikariPoolMXBean via GET /api/stats about every 200ms (under load the stats request itself can be delayed, so sampleCount varies)

@@ -1,0 +1,39 @@
+server:
+  port: 8080
+  tomcat:
+    threads:
+      max: 200   # Spring Boot default (only affects platform threads)
+
+spring:
+  threads:
+    virtual:
+      enabled: false   # overridden by --spring.threads.virtual.enabled=true
+  datasource:
+    url: jdbc:h2:mem:lab;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+    hikari:
+      pool-name: LabHikariPool
+      maximum-pool-size: 10
+      minimum-idle: 10
+      connection-timeout: 1000   # fail fast so pool exhaustion is visible as 503 POOL_TIMEOUT
+      validation-timeout: 500
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+
+lab:
+  db-query-delay-ms: 30
+  external-call-ms: 150
+
+logging:
+  level:
+    root: INFO
+    com.zaxxer.hikari: WARN
+    org.hibernate: WARN

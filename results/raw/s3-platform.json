@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "url": "http://127.0.0.1:8080/api/s3/tx-http",
+    "concurrency": 300,
+    "warmupSec": 5,
+    "durationSec": 15,
+    "actualDurationSec": 15,
+    "drainMsAfterWindow": 2141,
+    "drainedButNotCounted": 300,
+    "virtualEnabled": false,
+    "hikariConfig": {
+      "maximumPoolSize": 10,
+      "connectionTimeoutMs": 1000
+    },
+    "startedAtIso": "2026-12-20T12:39:53.656Z",
+    "completedAtIso": "2026-12-20T12:40:13.656Z"
+  },
+  "summary": {
+    "completed": 3179,
+    "success": 922,
+    "failed": 2257,
+    "successRatePct": 29,
+    "startedInWindow": 3479,
+    "startedSuccess": 979,
+    "startedFailed": 2500,
+    "successRatePctStarted": 28.14,
+    "successThroughputRps": 65.27,
+    "totalThroughputRps": 231.93,
+    "windowCompletedThroughputRps": 61.47,
+    "successLatencyMs": {
+      "avg": 963.24,
+      "min": 201.44,
+      "p50": 809.36,
+      "p95": 1824.91,
+      "p99": 1944.05,
+      "max": 1961.1
+    },
+    "failedLatencyMs": {
+      "avg": 1411.73,
+      "min": 1041.55,
+      "p50": 1403.4,
+      "p95": 1762.06,
+      "p99": 1856.12,
+      "max": 1943.22
+    },
+    "statusCounts": {
+      "200": 979,
+      "503": 2500
+    },
+    "errorKinds": {
+      "POOL_TIMEOUT": 2500
+    },
+    "windowCompletedStatusCounts": {
+      "200": 922,
+      "503": 2257
+    }
+  },
+  "server": {
+    "statsBefore": {
+      "poolName": "LabHikariPool",
+      "active": 10,
+      "idle": 0,
+      "total": 10,
+      "pending": 189,
+      "maximumPoolSize": 10,
+      "connectionTimeoutMs": 1000
+    },
+    "statsAfter": {
+      "poolName": "LabHikariPool",
+      "active": 10,
+      "idle": 0,
+      "total": 10,
+      "pending": 189,
+      "maximumPoolSize": 10,
+      "connectionTimeoutMs": 1000
+    },
+    "deltaCounters": {
+      "s1_success": 0,
+      "s2_pool_timeout": 0,
+      "s2_success": 0,
+      "s3_pool_timeout": 2602,
+      "s3_success": 1040
+    },
+    "sampleCount": 18,
+    "maxActive": 10,
+    "avgActive": 9.44,
+    "maxPending": 190,
+    "avgPending": 188.5,
+    "pendingSamples": [
+      {
+        "tMs": 493,
+        "active": 10,
+        "idle": 0,
+        "pending": 189,
+        "total": 10
+      },
+      {
+        "tMs": 978,
+        "active": 10,
+        "idle": 0,
+        "pending": 187,
+        "total": 10
+      },
+      {
+        "tMs": 1968,
+        "active": 10,
+        "idle": 0,
+        "pending": 188,
+        "total": 10
+      },
+      {
+        "tMs": 2967,
+        "active": 10,
+        "idle": 0,
+        "pending": 188,
+        "total": 10
+      },
+      {
+        "tMs": 3966,
+        "active": 10,
+        "idle": 0,
+        "pending": 189,
+        "total": 10
+      },
+      {
+        "tMs": 4935,
+        "active": 6,
+        "idle": 4,
+        "pending": 190,
+        "total": 10
+      },
+      {
+        "tMs": 5966,
+        "active": 10,
+        "idle": 0,
+        "pending": 188,
+        "total": 10
+      },
+      {
+        "tMs": 6968,
+        "active": 10,
+        "idle": 0,
+        "pending": 185,
+        "total": 10
+      },
+      {
+        "tMs": 7951,
+        "active": 9,
+        "idle": 1,
+        "pending": 187,
+        "total": 10
+      },
+      {
+        "tMs": 8858,
+        "active": 10,
+        "idle": 0,
+        "pending": 189,
+        "total": 10
+      },
+      {
+        "tMs": 9759,
+        "active": 10,
+        "idle": 0,
+        "pending": 189,
+        "total": 10
+      },
+      {
+        "tMs": 10047,
+        "active": 10,
+        "idle": 0,
+        "pending": 189,
+        "total": 10
+      },
+      {
+        "tMs": 10978,
+        "active": 10,
+        "idle": 0,
+        "pending": 189,
+        "total": 10
+      },
+      {
+        "tMs": 11868,
+        "active": 9,
+        "idle": 1,
+        "pending": 189,
+        "total": 10
+      },
+      {
+        "tMs": 12749,
+        "active": 10,
+        "idle": 0,
+        "pending": 189,
+        "total": 10
+      },
+      {
+        "tMs": 13073,
+        "active": 10,
+        "idle": 0,
+        "pending": 189,
+        "total": 10
+      },
+      {
+        "tMs": 13977,
+        "active": 9,
+        "idle": 1,
+        "pending": 190,
+        "total": 10
+      },
+      {
+        "tMs": 14882,
+        "active": 7,
+        "idle": 3,
+        "pending": 189,
+        "total": 10
+      }
+    ]
+  }
+}
