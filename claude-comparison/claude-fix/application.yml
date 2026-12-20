@@ -1,0 +1,50 @@
+server:
+  port: 8080
+  tomcat:
+    threads:
+      max: 200   # Spring Boot default (only affects platform threads)
+
+spring:
+  threads:
+    virtual:
+      enabled: false   # overridden by --spring.threads.virtual.enabled=true
+  datasource:
+    url: jdbc:h2:mem:lab;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+    hikari:
+
+      pool-name: LabHikariPool
+      maximum-pool-size: 10
+      minimum-idle: 10
+      # Safety net only. With DbBulkhead in front, this should never fire;
+      # if it does, some code path is borrowing connections outside the bulkhead.
+      connection-timeout: 1000
+      validation-timeout: 500
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+
+
+lab:
+  db-query-delay-ms: 30
+  external-call-ms: 150
+  db:
+    bulkhead:
+      # Max requests allowed to queue for a DB permit before being rejected immediately.
+      # Little's law: ~320 rps (pool 10 / 31ms) x ~1s acceptable wait ≈ 320.
+      max-queue: 500
+      # Max time to wait for a permit. Keep it below the client/gateway timeout.
+      acquire-timeout-ms: 3000
+
+logging:
+  level:
+    root: INFO
+    com.zaxxer.hikari: WARN
+    org.hibernate: WARN

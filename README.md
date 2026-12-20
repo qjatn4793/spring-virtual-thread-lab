@@ -66,6 +66,23 @@ VirtualThread[#44,tomcat-handler-4]/runnable@ForkJoinPool-1-worker-1 reason:MONI
     com.lab.vthreads.ScenarioController.s4Sync(ScenarioController.kt:62) <== monitors:1
 ```
 
+### 피클 vs Claude(Opus 5.5) 비교 요약
+
+같은 랩·같은 부하(동시 300, 워밍업 5초 → 측정 15초, Virtual Threads)에서 Claude(Opus 5.5)가 1회 응답으로 제시한 수정 코드를 적용해 피클의 수정안과 나란히 측정했다. 상세 방법·해석·한계와 Claude 수정 파일·원본 JSON은 [`claude-comparison/`](claude-comparison)에 있다(기준선 `src/` 코드는 그대로 유지).
+
+| 시나리오 | 수정 | 성공 / 실패 | 성공률 | TPS | P50 (ms) | P95 (ms) | P99 (ms) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **S2** DB 30ms, 풀=10 | 피클 기준선(수정 없음) | 4,946 / 143 | 97.19% | 329.7 | 912.24 | 918.24 | 919.30 |
+| **S2** | Claude `DbBulkhead` | 4,896 / 0 | **100%** | 326.4 | 918.52 | 925.00 | 935.90 |
+| **S3** 트랜잭션 안 외부 150ms | 피클 S3-fixed(외부 호출 분리) | 29,774 / 0 | 100% | 1,984.9 | 150.65 | 155.11 | 161.62 |
+| **S3** | Claude `TransactionTemplate` 분리 | 29,628 / 0 | 100% | 1,975.2 | 150.90 | 154.82 | 159.26 |
+| **S4** `synchronized` 50ms | 피클 S4-lock(`ReentrantLock`) | 87,963 / 0 | 100% | 5,864.2 | 50.39 | 53.55 | 68.95 |
+| **S4** | Claude `ReentrantLock.withLock` | 88,295 / 0 | 100% | 5,886.3 | 50.45 | 53.50 | 58.97 |
+
+- **S3·S4는 사실상 동점**(차이 0.5% 이내)이다. S3는 외부 호출 150ms 천장, S4는 약 5,900 TPS로 수렴한다.
+- **S2는 처리량이 아니라 실패와 대기 위치가 달라졌다.** Claude는 풀 앞에 공정 세마포어 `DbBulkhead`를 두어 실패 0건·Hikari pending 0으로 만들었지만(대기는 `dbBulkhead.waiting` 약 290으로 이동), 처리량은 풀 상한 약 320 TPS 그대로다.
+- 파일: [`claude-comparison/README.md`](claude-comparison/README.md) · [`claude-fix/`](claude-comparison/claude-fix) (Claude 수정 파일 7개) · [`claude-results/`](claude-comparison/claude-results) (측정 원본 JSON)
+
 ## 저장소 구조
 
 ```
@@ -82,6 +99,10 @@ scripts/run_suite.sh                                   서버 기동 → 시나�
 results/raw/*.json                                     시나리오별 원본 측정값
 results/results.md                                     상세 해석·한계·재현 방법
 results/environment.txt, results/pinned-trace-excerpt.txt
+claude-comparison/
+  README.md                                            피클 vs Claude(Opus 5.5) 비교 방법·실측표·해석·한계
+  claude-fix/                                          Claude가 제시한 수정 파일 7개 원문
+  claude-results/                                      Claude 수정본 측정 원본 JSON
 ```
 
 ## 실행 방법
